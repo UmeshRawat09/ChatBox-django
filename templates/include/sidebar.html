@@ -1,0 +1,41 @@
+
+
+
+<aside class="position-fixed top-0 start-0 h-100 w-25 bg-dark border-end">
+    <ul class="m-0 px-4 w-100 list-unstyled d-flex flex-column">
+        <li class=" my-3 d-flex justify-content-between align-items-center">
+            <h1 class="fs-3"><a class="text-decoration-none text-white" href="#">ChatBox</a></h1>
+            {% for user in users %}
+                {% if user  == request.user %}
+                    <a class="text-decoration-none text-white" href="#"><p class="m-0 border py-2 px-4 rounded-pill">{{ user.first_name }}</p></a>
+                {% endif %}
+            {% endfor %}
+        </li>
+        <li>
+            <form method="Get" action="{% url 'search' %}" class="d-flex my-2" role="search">
+                <input name="name" class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <button class="btn btn-light " type="submit">Search</button>
+            </form>
+        </li>
+        <li>
+            <ul class="m-0 h-100 my-5 list-unstyled d-flex flex-column gap-1">
+            {% if users %}
+                {% for user in users %}
+                    {% if not user  == request.user %}
+                        <div class="card p-2 d-flex flex-row justify-content-between align-items-center">
+                            <li><a class="text-decoration-none text-white d-flex flex-column" href="#"><span>{{ user.first_name | capfirst }}</span><span>@{{ user.username }}</span></a></li>
+                            <div><a class="btn btn-secondary" href="{% url 'message' user.id %}"><span>message</span></a></div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <li><a class="fs-2 text-decoration-none text-body-secondary" href="{% url 'home' %}">←</a></li>
+                <li class="ms-4 mt-2"><p>Not Found</p></li>
+            {% endif %}
+        </ul>
+        </li>
+        <li class="position-absolute" style="bottom: 1rem;">
+            <a class="btn btn-danger" href="{% url 'logout' %}">Logout</a>
+        </li>
+    </ul>
+</aside>

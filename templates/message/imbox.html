@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main class="w-100 vh-100 bg-dark bg-opacity-75">
+    <section>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary position-fixed top-0 end-0 w-75" style="padding: 0;">
+            <div class="container-fluid">
+                <ul class="ps-4 list-unstyled">
+                    <li class="fs-4">
+                        <a class="text-decoration-none text-white" href="#">
+                            <span>{{ receiver_name.first_name }} {{ receiver_name.last_name }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="text-decoration-none text-white" href="#">
+                            <span>@{{ receiver_name.username }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="pt-5">
+            <div class="messages-area flex-grow-1 overflow-auto">
+                <div class="pt-5 w-100 d-flex flex-column">
+                    {% for message in messages %}
+                    {% if message.sender_name == request.user %}
+                    <div class="d-flex justify-content-end pe-5">
+                        <div class="w-50 d-flex justify-content-end">
+                            <div class="p-2 w-75 d-flex justify-content-end">
+                                <p class="m-0 border px-2 py-1 rounded d-flex gap-2 align-items-end">
+                                    <span class="fs-6">{{ message.text }}</span>
+                                    <small style="font-size: 10px;">{{ message.time | date:"H:i"}}</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="w-75" style="padding-left: 25%;">
+                        <div class="p-2 w-50 d-flex justify-content-start ps-5">
+                            <p class="m-0 border px-2 py-1 rounded d-flex gap-2 align-items-end">
+                                <span class="fs-6">{{message.text }}</span>
+                                <small style="font-size: 10px;">{{ message.time | date:"H:i"}}</small>
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="w-75 position-fixed end-0" style="bottom: 1rem;">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mx-5 p-1 d-flex justify-content-center align-items-center border rounded-pill ">
+                <input name="message" type="text" placeholder="message..."
+                    class="form-control w-100 p-1 px-3 rounded-pill">
+                <button class="btn msg-btn" type="submit"><span>send</span></button>
+            </div>
+        </form>
+    </div>
+</main>
+
+
+{% endblock %}
